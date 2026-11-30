@@ -13,7 +13,7 @@ export const SITE = {
   contactEmail: 'contacto@tudominio.com',
   ogImage: '/og-image.jpg',
   /** Pon en true cuando pegues tus scripts de anuncios para ocultar el texto "Espacio publicitario". */
-  adsEnabled: false,
+  adsEnabled: true,
 } as const;
 
 export type ToolId = 'comprimir-imagen' | 'convertir-imagen' | 'unir-pdf' | 'generador-qr';
