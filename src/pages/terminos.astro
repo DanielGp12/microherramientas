@@ -1,0 +1,69 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout
+  title="Términos y condiciones de uso"
+  description={`Términos y condiciones de uso de ${SITE.name}, el conjunto de herramientas online gratuitas que funcionan en tu navegador.`}
+  h1="Términos y condiciones"
+  updated="29 de noviembre de 2026"
+>
+  <p>
+    Al acceder y utilizar <strong>{SITE.name}</strong> ({SITE.url}) aceptas los presentes términos y condiciones. Si no estás de acuerdo
+    con ellos, te pedimos que no utilices el sitio.
+  </p>
+
+  <h2>1. Descripción del servicio</h2>
+  <p>
+    {SITE.name} ofrece de forma gratuita herramientas online para comprimir y convertir imágenes, unir documentos PDF y generar códigos
+    QR. Todo el procesamiento se realiza localmente en el navegador del usuario; no almacenamos los archivos que procesas.
+  </p>
+
+  <h2>2. Uso aceptable</h2>
+  <p>Te comprometes a utilizar las herramientas de forma lícita y, en particular, a no:</p>
+  <ul>
+    <li>Procesar contenidos sobre los que no tengas derechos o que vulneren derechos de propiedad intelectual de terceros.</li>
+    <li>Generar códigos QR que enlacen a contenidos fraudulentos, maliciosos (phishing, malware) o ilegales.</li>
+    <li>Intentar dañar, sobrecargar o interferir en el funcionamiento del sitio o automatizar su uso de forma abusiva.</li>
+  </ul>
+
+  <h2>3. Responsabilidad sobre los archivos</h2>
+  <p>
+    Eres el único responsable de los archivos que procesas y de conservar copias de seguridad de tus originales. Dado que el
+    tratamiento ocurre en tu dispositivo, no tenemos acceso a tus archivos ni podemos recuperarlos.
+  </p>
+
+  <h2>4. Ausencia de garantías</h2>
+  <p>
+    Las herramientas se ofrecen «tal cual», sin garantías de ningún tipo. Aunque nos esforzamos por ofrecer resultados de calidad, no
+    garantizamos que el servicio esté libre de errores, que sea compatible con todos los archivos o navegadores, ni que esté disponible
+    de forma ininterrumpida. Comprueba siempre el resultado antes de utilizarlo, especialmente en documentos importantes o códigos QR
+    destinados a impresión.
+  </p>
+
+  <h2>5. Limitación de responsabilidad</h2>
+  <p>
+    En la medida permitida por la ley, {SITE.name} no será responsable de daños directos o indirectos, pérdida de datos o perjuicios
+    derivados del uso o la imposibilidad de uso de las herramientas.
+  </p>
+
+  <h2>6. Publicidad y enlaces externos</h2>
+  <p>
+    El sitio se financia mediante publicidad de terceros y puede contener enlaces a sitios externos. No somos responsables del contenido
+    ni de las prácticas de privacidad de dichos sitios. Consulta nuestra <a href="/privacidad">política de privacidad</a> para más
+    información.
+  </p>
+
+  <h2>7. Propiedad intelectual</h2>
+  <p>
+    El diseño, los textos y el código del sitio pertenecen a sus titulares. Los archivos que generes con nuestras herramientas son
+    tuyos y puedes usarlos libremente, también con fines comerciales.
+  </p>
+
+  <h2>8. Modificaciones</h2>
+  <p>
+    Podemos modificar estos términos en cualquier momento. Los cambios entrarán en vigor desde su publicación en esta página. Si tienes
+    dudas, <a href="/contacto">contáctanos</a>.
+  </p>
+</PageLayout>

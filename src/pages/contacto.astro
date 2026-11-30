@@ -1,0 +1,82 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout
+  title="Contacto"
+  description={`Contacta con el equipo de ${SITE.name}: sugerencias de nuevas herramientas, errores, colaboraciones o consultas sobre privacidad.`}
+  h1="Contacto"
+>
+  <p>
+    ¿Has encontrado un error, quieres sugerir una nueva herramienta o tienes alguna consulta sobre privacidad o publicidad? Nos encantará
+    leerte. Respondemos normalmente en un plazo de 48 horas laborables.
+  </p>
+
+  <div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+    <a href={`mailto:${SITE.contactEmail}`} class="card group flex items-center gap-4 p-5 transition hover:border-brand-400 hover:shadow-md">
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+        <Icon name="mail" class="h-6 w-6" />
+      </span>
+      <span>
+        <span class="block text-sm text-slate-500 dark:text-slate-400">Correo electrónico</span>
+        <span class="font-semibold break-all text-slate-900 group-hover:text-brand-700 dark:text-white">{SITE.contactEmail}</span>
+      </span>
+    </a>
+    <div class="card flex items-center gap-4 p-5">
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+        <Icon name="shield" class="h-6 w-6" />
+      </span>
+      <span class="text-sm text-slate-600 dark:text-slate-400">
+        Por tu privacidad, <strong>no envíes archivos confidenciales</strong> por correo. Describe el problema y, si es necesario, adjunta
+        un archivo de ejemplo sin datos personales.
+      </span>
+    </div>
+  </div>
+
+  <h2>Escríbenos desde aquí</h2>
+  <p>Completa el formulario y se abrirá tu aplicación de correo con el mensaje preparado.</p>
+
+  <form id="contact-form" class="not-prose card grid gap-4 p-5 sm:p-6">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="c-name" class="label">Nombre</label>
+        <input id="c-name" name="name" class="input" autocomplete="name" required maxlength="80" />
+      </div>
+      <div>
+        <label for="c-subject" class="label">Motivo</label>
+        <select id="c-subject" name="subject" class="input">
+          <option>Sugerencia de herramienta</option>
+          <option>Informar de un error</option>
+          <option>Privacidad</option>
+          <option>Publicidad y colaboraciones</option>
+          <option>Otro</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="c-message" class="label">Mensaje</label>
+      <textarea id="c-message" name="message" class="input" rows="5" required maxlength="2000"></textarea>
+    </div>
+    <button type="submit" class="btn-primary justify-self-start">
+      <Icon name="mail" class="h-4 w-4" /> Preparar correo
+    </button>
+  </form>
+
+  <h2>Preguntas habituales</h2>
+  <p>
+    Antes de escribir, quizá encuentres la respuesta en la sección de preguntas frecuentes de cada herramienta o en nuestra
+    <a href="/privacidad">política de privacidad</a>.
+  </p>
+</PageLayout>
+
+<script define:vars={{ email: SITE.contactEmail, siteName: SITE.name }}>
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = `[${siteName}] ${data.get('subject')}`;
+    const body = `${data.get('message')}\n\n— ${data.get('name')}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
