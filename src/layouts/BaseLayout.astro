@@ -18,7 +18,7 @@ interface Props {
 const { title, description, image = SITE.ogImage, jsonLd, noindex = false, ogType = 'website' } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL(SITE.url);
-const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
 const canonical = new URL(pathname, siteUrl).href;
 const ogImage = new URL(image, siteUrl).href;
 const fullTitle = pathname === '/' ? title : `${title} | ${SITE.name}`;
@@ -41,6 +41,7 @@ const structured = [websiteLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [js
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="or6ndqzx44_8E5g9lR2u8nTixiaNvWT2vBwDDUqtdEw" />
     <link rel="canonical" href={canonical} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta name="generator" content={Astro.generator} />
