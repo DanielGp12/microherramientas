@@ -96,8 +96,12 @@ const structured = [websiteLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [js
     <slot name="head" />
   </head>
   <body class="relative flex min-h-screen flex-col">
-    <!-- Fondo aurora + cuadrícula fija -->
-    <div class="site-bg pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
+    <!-- Fondo vibrante con orbes neón animados + cuadrícula luminosa -->
+    <div class="site-bg pointer-events-none fixed inset-0 -z-20 overflow-hidden" aria-hidden="true">
+      <div class="site-orb site-orb-1"></div>
+      <div class="site-orb site-orb-2"></div>
+      <div class="site-orb site-orb-3"></div>
+    </div>
     <div class="site-grid pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
     <a
       href="#contenido"

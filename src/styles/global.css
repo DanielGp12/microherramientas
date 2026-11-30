@@ -42,7 +42,8 @@
 
 /* Utilidades reutilizables (Tailwind v4: @utility permite usarlas con variantes y @apply) */
 @utility card {
-  @apply rounded-2xl border border-slate-200/80 bg-white/85 shadow-sm backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/75;
+  @apply rounded-2xl border border-white/60 bg-white/80 shadow-lg shadow-indigo-500/5 backdrop-blur-xl
+    dark:border-white/10 dark:bg-slate-900/65 dark:shadow-black/30;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
@@ -102,33 +103,76 @@
   }
 }
 
-/* Fondo decorativo aurora + cuadrícula sutil (100% CSS, cero peso extra) */
+/* Fondo llamativo: degradado vibrante + 3 orbes neón flotantes + cuadrícula luminosa (100% CSS) */
 .site-bg {
-  background-color: #f8fafc;
-  background-image:
-    radial-gradient(60% 45% at 15% 0%, rgba(99, 102, 241, 0.16), transparent 70%),
-    radial-gradient(50% 40% at 85% 5%, rgba(168, 85, 247, 0.13), transparent 70%),
-    radial-gradient(45% 40% at 50% 95%, rgba(14, 165, 233, 0.1), transparent 70%);
+  background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 48%, #ecfeff 100%);
 }
 html.dark .site-bg {
-  background-color: #030712;
-  background-image:
-    radial-gradient(55% 45% at 18% 0%, rgba(99, 102, 241, 0.24), transparent 70%),
-    radial-gradient(48% 42% at 85% 8%, rgba(168, 85, 247, 0.2), transparent 70%),
-    radial-gradient(45% 40% at 50% 100%, rgba(6, 182, 212, 0.14), transparent 70%);
+  background: radial-gradient(120% 90% at 50% 0%, #1e1b4b 0%, #090d1f 55%, #030712 100%);
 }
+
+.site-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: orb-float 18s ease-in-out infinite alternate;
+}
+html.dark .site-orb {
+  opacity: 0.5;
+  filter: blur(110px);
+}
+.site-orb-1 {
+  top: -12%;
+  left: -8%;
+  width: 38rem;
+  height: 38rem;
+  background: radial-gradient(circle, #6366f1 0%, #8b5cf6 50%, transparent 75%);
+}
+.site-orb-2 {
+  top: 8%;
+  right: -10%;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, #ec4899 0%, #a855f7 50%, transparent 75%);
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+.site-orb-3 {
+  bottom: -18%;
+  left: 28%;
+  width: 40rem;
+  height: 32rem;
+  background: radial-gradient(circle, #06b6d4 0%, #3b82f6 55%, transparent 75%);
+  animation-delay: -11s;
+  animation-duration: 25s;
+}
+
+@keyframes orb-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-30px, 35px, 0) scale(0.96);
+  }
+}
+
 .site-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+    linear-gradient(to right, rgba(99, 102, 241, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, #000 45%, transparent 100%);
 }
 html.dark .site-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(165, 180, 252, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 180, 252, 0.11) 1px, transparent 1px);
 }
 
 /* Rango (slider) con color de marca */
