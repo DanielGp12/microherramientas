@@ -95,7 +95,10 @@ const structured = [websiteLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [js
     </script>
     <slot name="head" />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="relative flex min-h-screen flex-col">
+    <!-- Fondo aurora + cuadrícula fija -->
+    <div class="site-bg pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
+    <div class="site-grid pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
