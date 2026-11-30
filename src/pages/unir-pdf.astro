@@ -1,0 +1,54 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import PdfMerger from '../components/tools/PdfMerger';
+---
+
+<ToolLayout
+  toolId="unir-pdf"
+  title="Unir PDF online gratis: combinar varios PDF en uno"
+  description="Une varios archivos PDF en un solo documento, ordénalos con arrastrar y soltar y descárgalo al instante. Gratis, sin marcas de agua y sin subir tus PDF a ningún servidor."
+  h1="Unir PDF online"
+  intro="Combina facturas, contratos, apuntes o informes en un único PDF. Ordena los archivos como quieras y descarga el documento final en segundos."
+  steps={[
+    {
+      title: 'Selecciona tus PDF',
+      text: 'Arrastra dos o más archivos PDF a la zona de carga o haz clic para elegirlos. Verás el número de páginas de cada uno.',
+    },
+    {
+      title: 'Ordénalos',
+      text: 'Arrastra cada archivo a su posición o usa las flechas para subirlo o bajarlo. También puedes ordenarlos por nombre con un clic.',
+    },
+    {
+      title: 'Une y descarga',
+      text: 'Escribe el nombre del archivo final, pulsa «Unir PDF» y descarga el documento combinado con el botón verde.',
+    },
+  ]}
+  privacy="Los documentos PDF suelen contener datos sensibles: nóminas, contratos, DNI o historiales médicos. Por eso esta herramienta une los archivos en la memoria de tu navegador con la librería de código abierto pdf-lib, sin enviarlos jamás a un servidor."
+  faqs={[
+    {
+      q: '¿Hay un límite de archivos o páginas?',
+      a: 'Puedes unir hasta 60 archivos por operación y no hay límite de páginas. Como todo se procesa en tu dispositivo, el rendimiento depende de su memoria: documentos de cientos de páginas funcionan sin problemas en ordenadores y móviles actuales.',
+    },
+    {
+      q: '¿Puedo unir PDF protegidos con contraseña?',
+      a: 'No. Los PDF cifrados no se pueden combinar sin la contraseña. La herramienta los detecta, los marca como «protegido» y los omite automáticamente. Quita la protección desde tu lector de PDF y vuelve a intentarlo.',
+    },
+    {
+      q: '¿Se conserva la calidad y el texto seleccionable?',
+      a: 'Sí. Las páginas se copian tal cual, sin rasterizar ni recomprimir, por lo que se mantienen el texto seleccionable, los enlaces internos de cada página, las imágenes y la calidad originales. Además, <strong>no añadimos marcas de agua</strong>.',
+    },
+  ]}
+>
+  <PdfMerger client:load />
+
+  <Fragment slot="content">
+    <section aria-labelledby="usos-unir-pdf">
+      <h2 id="usos-unir-pdf">Usos habituales para unir PDF</h2>
+      <ul>
+        <li><strong>Trámites:</strong> junta DNI, justificantes y formularios en un único archivo para enviarlo a la administración.</li>
+        <li><strong>Trabajo:</strong> combina facturas mensuales, presupuestos o informes en un solo documento.</li>
+        <li><strong>Estudios:</strong> agrupa apuntes y temas sueltos en un PDF ordenado para repasar.</li>
+      </ul>
+    </section>
+  </Fragment>
+</ToolLayout>

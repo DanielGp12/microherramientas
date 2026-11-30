@@ -1,0 +1,55 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import QrGenerator from '../components/tools/QrGenerator';
+---
+
+<ToolLayout
+  toolId="generador-qr"
+  title="Generador de códigos QR gratis: crea QR para URL o texto (PNG y SVG)"
+  description="Crea códigos QR personalizados para enlaces o texto, elige colores y tamaño y descárgalos en PNG o SVG. Gratis, sin registro, sin caducidad y generados en tu navegador."
+  h1="Generador de códigos QR"
+  intro="Crea un código QR para tu web, menú, tarjeta de visita o cualquier texto. Personaliza colores y tamaño y descárgalo en PNG o SVG listo para imprimir."
+  steps={[
+    {
+      title: 'Escribe el contenido',
+      text: 'Elige «Enlace (URL)» y pega la dirección web, o cambia a «Texto» para codificar cualquier mensaje, teléfono o nota.',
+    },
+    {
+      title: 'Personaliza el diseño',
+      text: 'Escoge colores, margen, tamaño y nivel de corrección de errores. La vista previa se actualiza en tiempo real.',
+    },
+    {
+      title: 'Descárgalo',
+      text: 'Pulsa «PNG» para usarlo en webs y redes, o «SVG» para imprimirlo a cualquier tamaño sin perder nitidez.',
+    },
+  ]}
+  privacy="El código QR se genera al instante en tu navegador. El enlace o texto que escribes no se envía a ningún servidor ni se registra, y el QR apunta directamente a tu contenido: sin redirecciones intermedias ni rastreo."
+  faqs={[
+    {
+      q: '¿Los códigos QR caducan?',
+      a: '<strong>No.</strong> Generamos códigos QR estáticos: la información va codificada en el propio dibujo, sin pasar por servidores de redirección. Funcionarán para siempre mientras el enlace de destino siga activo.',
+    },
+    {
+      q: '¿PNG o SVG: qué formato descargo?',
+      a: '<strong>PNG</strong> es una imagen de píxeles ideal para webs, presentaciones y redes sociales (elige al menos 512 px). <strong>SVG</strong> es vectorial: se puede ampliar sin pixelarse, por lo que es la mejor opción para carteles, folletos e imprenta.',
+    },
+    {
+      q: '¿Qué es la corrección de errores?',
+      a: 'Es la capacidad del QR para seguir leyéndose aunque esté parcialmente dañado, sucio o tapado. Un nivel <strong>alto o máximo</strong> es recomendable para impresiones en exteriores, aunque genera un código más denso. Para pantallas, el nivel medio es suficiente.',
+    },
+  ]}
+>
+  <QrGenerator client:load />
+
+  <Fragment slot="content">
+    <section aria-labelledby="consejos-qr">
+      <h2 id="consejos-qr">Consejos para que tu QR se escanee siempre</h2>
+      <ul>
+        <li><strong>Contraste:</strong> usa un color oscuro para el código sobre un fondo claro.</li>
+        <li><strong>Tamaño mínimo:</strong> en papel, al menos 2 × 2 cm; para carteles lejanos, más grande.</li>
+        <li><strong>Margen:</strong> deja un borde libre alrededor del código (margen 2 o superior).</li>
+        <li><strong>Pruébalo:</strong> escanéalo con varios móviles antes de imprimir grandes tiradas.</li>
+      </ul>
+    </section>
+  </Fragment>
+</ToolLayout>

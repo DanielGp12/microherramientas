@@ -1,0 +1,59 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ImageCompressor from '../components/tools/ImageCompressor';
+---
+
+<ToolLayout
+  toolId="comprimir-imagen"
+  title="Comprimir imagen online gratis (JPG, PNG y WebP)"
+  description="Reduce el peso de tus imágenes JPG, PNG y WebP hasta un 80% sin perder calidad visible. Gratis, sin registro y sin subir archivos: todo se procesa en tu navegador."
+  h1="Comprimir imagen online"
+  intro="Reduce el tamaño de tus fotos JPG, PNG y WebP en segundos. Ajusta la calidad, compara el antes y el después y descarga el resultado al instante."
+  steps={[
+    {
+      title: 'Sube tus imágenes',
+      text: 'Arrastra tus archivos JPG, PNG o WebP a la zona de carga, haz clic para elegirlos o pégalos con Ctrl+V. Puedes subir hasta 30 a la vez.',
+    },
+    {
+      title: 'Ajusta la calidad',
+      text: 'Mueve el control de calidad (75% es un buen equilibrio), limita las dimensiones si lo necesitas y elige el formato de salida. La vista previa se actualiza sola.',
+    },
+    {
+      title: 'Descarga el resultado',
+      text: 'Compara el peso antes y después y pulsa «Descargar» en cada imagen o «Descargar todas» para guardarlas de una vez.',
+    },
+  ]}
+  privacy="Tus fotos se comprimen directamente en tu dispositivo usando la potencia de tu navegador. Ninguna imagen se envía a Internet, por lo que puedes comprimir documentos escaneados, fotos personales o material confidencial con total tranquilidad."
+  faqs={[
+    {
+      q: '¿Se pierde calidad al comprimir una imagen?',
+      a: 'La compresión con pérdida elimina información que el ojo humano apenas percibe. Con una calidad entre el <strong>70% y el 85%</strong> la diferencia es prácticamente invisible y el archivo puede pesar hasta un 80% menos. Si necesitas la máxima fidelidad, sube la calidad al 90-100%.',
+    },
+    {
+      q: '¿Qué formato ofrece la mejor compresión?',
+      a: '<strong>WebP</strong> suele generar archivos un 25-35% más pequeños que JPG con la misma calidad visual y además admite transparencias. Es compatible con todos los navegadores modernos, por lo que es la mejor opción para páginas web. Para fotos que vayas a compartir en cualquier sitio, JPG sigue siendo el más universal.',
+    },
+    {
+      q: '¿Hay límite de tamaño o de número de imágenes?',
+      a: 'No imponemos límites de peso: el único límite es la memoria de tu dispositivo. Puedes procesar hasta 30 imágenes por tanda y repetir tantas veces como quieras, gratis y sin marcas de agua.',
+    },
+  ]}
+>
+  <ImageCompressor client:load />
+
+  <Fragment slot="content">
+    <section aria-labelledby="por-que-comprimir">
+      <h2 id="por-que-comprimir">¿Por qué comprimir tus imágenes?</h2>
+      <p>
+        Las imágenes suelen representar más del 50% del peso de una página web. Reducir su tamaño mejora la velocidad de carga, la
+        puntuación de <strong>Core Web Vitals</strong> (especialmente el LCP) y, en consecuencia, el posicionamiento en Google. También
+        te ayuda a enviar fotos por correo o WhatsApp sin superar límites de adjuntos y a ahorrar espacio en tu móvil o en la nube.
+      </p>
+      <ul>
+        <li><strong>Web y blogs:</strong> usa WebP al 75% y limita a 1920 px de ancho.</li>
+        <li><strong>Redes sociales:</strong> JPG al 80-85% con 1080-2048 px suele ser suficiente.</li>
+        <li><strong>Capturas de pantalla e ilustraciones:</strong> PNG o WebP mantienen el texto nítido.</li>
+      </ul>
+    </section>
+  </Fragment>
+</ToolLayout>

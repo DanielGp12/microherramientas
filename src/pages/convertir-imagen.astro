@@ -1,0 +1,59 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ImageConverter from '../components/tools/ImageConverter';
+---
+
+<ToolLayout
+  toolId="convertir-imagen"
+  title="Convertir imágenes PNG, JPG y WebP online gratis en lote"
+  description="Convierte imágenes entre PNG, JPG y WebP en lote con arrastrar y soltar. Rápido, gratis y privado: la conversión se realiza en tu navegador sin subir archivos."
+  h1="Convertir imágenes a PNG, JPG o WebP"
+  intro="Cambia el formato de decenas de imágenes a la vez. Elige el formato de destino, arrastra tus archivos y descárgalos convertidos en segundos."
+  steps={[
+    {
+      title: 'Elige el formato',
+      text: 'Selecciona si quieres convertir a PNG, JPG o WebP. Para JPG y WebP puedes ajustar la calidad; para JPG, también el color de fondo de las zonas transparentes.',
+    },
+    {
+      title: 'Añade tus imágenes',
+      text: 'Arrastra y suelta hasta 50 imágenes PNG, JPG o WebP en la zona de carga, o haz clic para seleccionarlas desde tu dispositivo.',
+    },
+    {
+      title: 'Convierte y descarga',
+      text: 'Pulsa «Convertir» y, cuando termine, descarga cada archivo por separado o todos de una vez con «Descargar todas».',
+    },
+  ]}
+  privacy="La conversión se hace dibujando cada imagen en un lienzo (canvas) dentro de tu propio navegador y exportándola al nuevo formato. Ningún archivo viaja por Internet ni se almacena en servidores externos."
+  faqs={[
+    {
+      q: '¿Qué pasa con la transparencia al convertir a JPG?',
+      a: 'El formato JPG no admite transparencias. Al convertir un PNG o WebP transparente a JPG, las zonas transparentes se rellenan con el <strong>color de fondo</strong> que elijas (blanco por defecto). Si necesitas conservar la transparencia, convierte a PNG o WebP.',
+    },
+    {
+      q: '¿Cuál es la diferencia entre PNG, JPG y WebP?',
+      a: '<strong>PNG</strong> es sin pérdida y admite transparencia, ideal para logotipos y capturas. <strong>JPG</strong> comprime con pérdida y es perfecto para fotografías. <strong>WebP</strong>, creado por Google, combina lo mejor de ambos: archivos más ligeros, con o sin pérdida y con transparencia.',
+    },
+    {
+      q: '¿Puedo convertir imágenes HEIC del iPhone?',
+      a: 'Por ahora la herramienta admite PNG, JPG y WebP. Si tienes fotos HEIC, puedes configurar tu iPhone en <strong>Ajustes → Cámara → Formatos → Más compatible</strong> para que guarde las fotos en JPG, o exportarlas como JPG desde la app Fotos.',
+    },
+  ]}
+>
+  <ImageConverter client:load />
+
+  <Fragment slot="content">
+    <section aria-labelledby="que-formato">
+      <h2 id="que-formato">¿Qué formato de imagen elegir?</h2>
+      <table>
+        <thead>
+          <tr><th>Formato</th><th>Transparencia</th><th>Ideal para</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PNG</strong></td><td>Sí</td><td>Logotipos, iconos, capturas de pantalla y gráficos con texto.</td></tr>
+          <tr><td><strong>JPG</strong></td><td>No</td><td>Fotografías y compatibilidad máxima con cualquier programa.</td></tr>
+          <tr><td><strong>WebP</strong></td><td>Sí</td><td>Páginas web rápidas: menor peso con calidad equivalente.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </Fragment>
+</ToolLayout>

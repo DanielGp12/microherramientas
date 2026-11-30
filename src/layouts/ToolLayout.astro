@@ -1,0 +1,170 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, TOOLS, type ToolId } from '../config/site';
+
+export interface Step {
+  title: string;
+  text: string;
+}
+export interface Faq {
+  q: string;
+  /** Admite HTML simple (<strong>, <a>) */
+  a: string;
+}
+
+interface Props {
+  toolId: ToolId;
+  /** <title> SEO (sin el nombre del sitio, se añade automáticamente) */
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  steps: [Step, Step, Step];
+  privacy: string;
+  faqs: Faq[];
+}
+
+const { toolId, title, description, h1, intro, steps, privacy, faqs } = Astro.props;
+const tool = TOOLS.find((t) => t.id === toolId)!;
+const related = TOOLS.filter((t) => t.id !== toolId);
+const siteUrl = Astro.site ?? new URL(SITE.url);
+const pageUrl = new URL(tool.href, siteUrl).href;
+const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: h1,
+    url: pageUrl,
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Cualquiera (navegador web)',
+    browserRequirements: 'Requiere JavaScript y un navegador moderno',
+    inLanguage: SITE.lang,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: `Cómo usar: ${h1}`,
+    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: stripHtml(f.a) },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteUrl.href },
+      { '@type': 'ListItem', position: 2, name: tool.name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <!-- Migas de pan -->
+    <nav aria-label="Migas de pan" class="pt-6 text-sm text-slate-500 dark:text-slate-400">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-brand-600 dark:hover:text-brand-400">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-medium text-slate-700 dark:text-slate-200">{tool.name}</li>
+      </ol>
+    </nav>
+
+    <!-- Cabecera de la herramienta -->
+    <header class="pt-6 pb-2 text-center sm:pt-8">
+      <div
+        class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"
+      >
+        <Icon name={tool.icon} class="h-7 w-7" />
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-balance text-slate-900 sm:text-4xl dark:text-white">{h1}</h1>
+      <p class="mx-auto mt-3 max-w-2xl text-base text-pretty text-slate-600 sm:text-lg dark:text-slate-400">{intro}</p>
+      <p class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+        <Icon name="shield" class="h-4 w-4" /> Tus archivos no salen de tu dispositivo
+      </p>
+    </header>
+
+    <!-- Anuncio superior (fuera del área de trabajo) -->
+    <AdSlot format="horizontal" id={`${toolId}-top`} />
+
+    <!-- Herramienta interactiva (isla React) -->
+    <section aria-label={`Herramienta: ${tool.name}`} class="min-h-[320px]">
+      <slot />
+    </section>
+
+    <!-- Anuncio inferior: separado de los botones de descarga por margen amplio -->
+    <AdSlot format="horizontal" id={`${toolId}-bottom`} class="mt-12" />
+
+    <!-- Contenido útil para el usuario y para SEO -->
+    <article class="prose-content mx-auto max-w-3xl pb-4">
+      <section aria-labelledby="como-usar">
+        <h2 id="como-usar">Cómo usar esta herramienta</h2>
+        <ol class="not-prose grid gap-4 sm:grid-cols-3">
+          {
+            steps.map((s, i) => (
+              <li class="card p-5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <h3 class="mt-3 font-semibold text-slate-900 dark:text-white">{s.title}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section aria-labelledby="privacidad-garantizada">
+        <h2 id="privacidad-garantizada">Privacidad garantizada</h2>
+        <div class="not-prose flex gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-500/20 dark:bg-emerald-500/5">
+          <Icon name="shield" class="h-8 w-8 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <div class="space-y-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            <p>{privacy}</p>
+            <p>
+              Todo el procesamiento ocurre <strong>localmente en tu navegador</strong> mediante JavaScript. No hay servidores que
+              reciban tus archivos, no se guardan copias y no necesitas registrarte. Puedes comprobarlo tú mismo: una vez cargada la
+              página, la herramienta sigue funcionando incluso sin conexión a Internet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <slot name="content" />
+
+      <FAQ items={faqs} />
+
+      <section aria-labelledby="otras-herramientas">
+        <h2 id="otras-herramientas">Otras herramientas gratuitas</h2>
+        <ul class="not-prose grid gap-3 sm:grid-cols-3">
+          {
+            related.map((t) => (
+              <li>
+                <a href={t.href} class="card group flex items-center gap-3 p-4 transition hover:border-brand-400 hover:shadow-md">
+                  <Icon name={t.icon} class="h-6 w-6 shrink-0 text-brand-600 dark:text-brand-400" />
+                  <span class="font-semibold text-slate-800 group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-300">
+                    {t.name}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
