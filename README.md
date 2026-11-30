@@ -1,15 +1,62 @@
 # MicroHerramientas — Hub de Micro-Herramientas 100% en el navegador
 
-Sitio web estático construido con **Astro**, **Tailwind CSS** y **React** (islas interactivas). Todas las herramientas procesan los archivos localmente en el navegador del usuario (sin backend, sin subir archivos), listo para monetizar con anuncios y desplegarse gratis en **Cloudflare Pages**.
+> **Demo en vivo:** [https://microherramientas.pages.dev/](https://microherramientas.pages.dev/)
+
+**MicroHerramientas** es una aplicación web estática de utilidades rápidas para imágenes, documentos PDF y códigos QR que funciona **íntegramente en el navegador del usuario** (*client-side*). Ningún archivo se sube a servidores externos: todo se procesa localmente en la memoria del dispositivo, priorizando la **privacidad**, la **velocidad de carga** y el **SEO técnico**.
+
+---
+
+## ¿De qué trata el proyecto?
+
+La mayoría de webs de conversión y compresión obligan a subir fotos o documentos personales a servidores de terceros, esperar colas y lidiar con límites diarios o marcas de agua. **MicroHerramientas** resuelve ese problema ejecutando todo el procesamiento directamente en el navegador mediante JavaScript y Web Workers:
+
+- **100% privado:** tus imágenes y PDF nunca salen de tu ordenador o móvil (incluso funciona sin conexión una vez cargada la página).
+- **Ultrarrápido y ligero:** construido con arquitectura de islas en **Astro** (HTML estático puro por defecto + **React** solo en los controles interactivos).
+- **SEO técnico y monetización:** cada herramienta vive en su propia ruta semántica con metaetiquetas Open Graph, datos estructurados JSON-LD (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`), sitemap automático, contenido útil anti-*thin content* y soporte integrado para anuncios (Monetag / AdSense / Adsterra).
+- **Diseño moderno y responsivo:** interfaz *mobile-first* con modo claro/oscuro, fondo neón animado en CSS puro y tarjetas con efecto cristal (*glassmorphism*).
+
+---
+
+## Capturas de pantalla
+
+### Inicio (Dashboard)
+![Dashboard principal de MicroHerramientas](docs/screenshots/inicio.png)
+
+### Comprimir imagen (`/comprimir-imagen`)
+![Herramienta Comprimir imagen](docs/screenshots/comprimir-imagen.png)
+
+### Generador de códigos QR (`/generador-qr`)
+![Herramienta Generador de códigos QR](docs/screenshots/generador-qr.png)
+
+### Unir PDF (`/unir-pdf`)
+![Herramienta Unir PDF](docs/screenshots/unir-pdf.png)
+
+---
 
 ## Herramientas incluidas
 
-- **`/`** — Dashboard principal con acceso a todas las herramientas.
-- **`/comprimir-imagen`** — Comprimir imágenes JPG, PNG y WebP con control de calidad, redimensionado opcional, vista previa antes/después y descarga directa (`browser-image-compression`).
-- **`/convertir-imagen`** — Convertir imágenes entre PNG, JPG y WebP en lote con arrastrar y soltar (`<canvas>` nativo).
-- **`/unir-pdf`** — Subir varios PDF, reordenarlos (arrastrando o con flechas) y combinarlos en un solo archivo (`pdf-lib`).
-- **`/generador-qr`** — Crear códigos QR personalizados para URL o texto con descarga en PNG y SVG (`qrcode`).
-- **`/privacidad`**, **`/terminos`**, **`/contacto`** — Páginas legales obligatorias para AdSense.
+| Ruta | Herramienta | Qué hace | Tecnología |
+| --- | --- | --- | --- |
+| `/` | **Dashboard** | Acceso rápido a todas las utilidades y resumen de privacidad. | Astro + Tailwind CSS |
+| `/comprimir-imagen` | **Comprimir imagen** | Reduce el peso de JPG, PNG y WebP con control de calidad, redimensión, vista previa antes/después y descarga en lote. | `browser-image-compression` (Web Worker local) |
+| `/convertir-imagen` | **Convertir imagen** | Convierte imágenes en lote entre PNG, JPG y WebP con arrastrar y soltar y color de fondo para transparencias. | HTML5 `<canvas>` |
+| `/unir-pdf` | **Unir PDF** | Combina múltiples PDF en un solo documento, permite reordenarlos (arrastrar o flechas) y detecta archivos protegidos. | `pdf-lib` |
+| `/generador-qr` | **Generador de QR** | Genera códigos QR estáticos (sin caducidad) para URL o texto con colores personalizados, aviso de contraste y descarga en PNG y SVG. | `qrcode` |
+
+Además incluye páginas legales estáticas (`/privacidad`, `/terminos`, `/contacto`), página `404`, `robots.txt`, `sitemap-index.xml`, `ads.txt` y cabeceras de caché/seguridad (`public/_headers`) para Cloudflare Pages.
+
+---
+
+## Stack tecnológico
+
+- **Framework:** [Astro](https://astro.build/) (`output: 'static'`)
+- **Islas interactivas:** [React 19](https://react.dev/) + TypeScript
+- **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Librerías 100% client-side:** `browser-image-compression`, `pdf-lib`, `qrcode`
+- **Hosting y analítica:** [Cloudflare Pages](https://pages.cloudflare.com/) + Cloudflare Web Analytics
+- **SEO y monetización:** `@astrojs/sitemap`, Google Search Console, Monetag
+
+---
 
 ## Desarrollo local
 
@@ -20,7 +67,7 @@ npm install
 npm run dev
 ```
 
-Para generar el sitio estático en `dist/` y probarlo:
+Para compilar la versión estática en `dist/` y previsualizarla localmente:
 
 ```bash
 npm run build
@@ -29,41 +76,32 @@ npm run preview
 
 ---
 
-## Despliegue gratuito en Cloudflare Pages
+## Despliegue en Cloudflare Pages
 
-1. Sube este repositorio a **GitHub** (o GitLab).
-2. Entra en el panel de [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Selecciona tu repositorio y configura el build así:
+1. Conecta este repositorio en [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Configura el build:
    - **Framework preset:** `Astro`
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-4. En **Environment variables** añade:
-   - `NODE_VERSION` = `22` (recomendado; también está indicado en `.nvmrc`).
-   - `PUBLIC_SITE_URL` = `https://tudominio.com` (tu dominio final, sin barra al final; se usa para el sitemap, `robots.txt`, etiquetas canónicas y Open Graph).
-5. Pulsa **Save and Deploy**. En menos de un minuto tendrás el sitio en línea con HTTPS y CDN global.
-6. *(Opcional)* En **Custom domains** conecta tu dominio propio y actualiza `contactEmail` en `src/config/site.ts`.
+3. En **Environment variables** añade:
+   - `NODE_VERSION` = `22`
+   - *(Opcional)* `PUBLIC_SITE_URL` = `https://tudominio.com` si conectas un dominio propio.
+4. Pulsa **Save and Deploy**. Cada `git push` a `main` actualiza la web automáticamente.
 
 ---
 
-## Dónde pegar los scripts de anuncios (AdSense / Adsterra)
+## Configuración de anuncios
 
-El proyecto ya tiene los espacios reservados con altura mínima fija (para evitar saltos de diseño / CLS) arriba y debajo de cada herramienta, sin estorbar los botones de descarga.
+- **Script global en `<head>` (Monetag / AdSense):** se configura en `src/layouts/BaseLayout.astro` (usando `is:inline`).
+- **Bloques inline opcionales (AdSense / Adsterra):** componente reutilizable `src/components/AdSlot.astro` con alturas reservadas anti-CLS.
+- **Interruptor general:** propiedad `adsEnabled` en `src/config/site.ts`.
+- **Archivo `ads.txt`:** en `public/ads.txt`.
 
-1. **Script global en el `<head>`:**
-   Abre `src/layouts/BaseLayout.astro` y pega el script de tu red publicitaria en el bloque marcado como `SCRIPTS DE ANUNCIOS (HEAD)`. En Astro añade siempre el atributo `is:inline`, por ejemplo:
-   ```html
-   <script
-     is:inline
-     async
-     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"
-   ></script>
-   ```
-2. **Código de cada bloque de anuncio:**
-   Abre `src/components/AdSlot.astro` y pega tu etiqueta `<ins class="adsbygoogle">…</ins>` (o el código de Adsterra) donde indica `PEGA AQUÍ TU CÓDIGO DE ANUNCIO`. Puedes usar la prop `id` (como `comprimir-imagen-top`, `comprimir-imagen-bottom`, etc.) para asignar un `data-ad-slot` distinto a cada ubicación.
-3. **Activar los anuncios:**
-   En `src/config/site.ts`, cambia `adsEnabled: false` a `adsEnabled: true` para reemplazar el placeholder *"Espacio publicitario"* por tus bloques reales.
-4. **Archivo `ads.txt`:**
-   Edita `public/ads.txt` con la línea que te indique AdSense (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
-5. **Datos de contacto y dominio:**
-   Antes de solicitar la revisión de AdSense, actualiza `contactEmail` y la URL por defecto en `src/config/site.ts`.
+---
+
+## Autor
+
+Proyecto desarrollado por **Daniel Gonzales Palma**, estudiante de la **Universidad Nacional Micaela Bastidas de Apurímac (UNAMBA)**.
+
+- **GitHub:** [@DanielGp12](https://github.com/DanielGp12)
+- **Web en producción:** [https://microherramientas.pages.dev/](https://microherramientas.pages.dev/)
