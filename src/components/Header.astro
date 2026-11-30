@@ -1,0 +1,96 @@
+---
+import Icon from './Icon.astro';
+import { SITE, TOOLS } from '../config/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80"
+>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-slate-900 dark:text-white" aria-label={`${SITE.name} — inicio`}>
+      <img src="/favicon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+      <span class="text-lg">{SITE.name}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Herramientas">
+      {
+        TOOLS.map((t) => (
+          <a
+            href={t.href}
+            aria-current={current === t.href ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium transition',
+              current === t.href
+                ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white',
+            ]}
+          >
+            {t.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        aria-label="Cambiar entre modo claro y oscuro"
+        title="Cambiar tema"
+      >
+        <Icon name="moon" class="h-5 w-5 dark:hidden" />
+        <Icon name="sun" class="hidden h-5 w-5 dark:block" />
+      </button>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" class="h-5 w-5" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-slate-200 px-4 py-3 md:hidden dark:border-slate-800" aria-label="Herramientas (móvil)">
+    <ul class="grid gap-1">
+      {
+        TOOLS.map((t) => (
+          <li>
+            <a
+              href={t.href}
+              aria-current={current === t.href ? 'page' : undefined}
+              class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <Icon name={t.icon} class="h-5 w-5 text-brand-600 dark:text-brand-400" />
+              {t.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle');
+  themeBtn?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {}
+  });
+
+  const menuBtn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  menuBtn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+</script>

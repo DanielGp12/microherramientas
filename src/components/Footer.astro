@@ -1,0 +1,46 @@
+---
+import { SITE, TOOLS } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <div class="lg:col-span-2">
+      <a href="/" class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+        <img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6" loading="lazy" />
+        {SITE.name}
+      </a>
+      <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        Herramientas online gratuitas que funcionan 100% en tu navegador. Sin registros, sin subir archivos a ningún
+        servidor y sin marcas de agua.
+      </p>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-slate-900 dark:text-white">Herramientas</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        {
+          TOOLS.map((t) => (
+            <li>
+              <a href={t.href} class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400">
+                {t.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-slate-900 dark:text-white">Información</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="/privacidad" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400">Política de privacidad</a></li>
+        <li><a href="/terminos" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400">Términos y condiciones</a></li>
+        <li><a href="/contacto" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-200 py-5 text-center text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
+    © {year} {SITE.name}. Todos los derechos reservados.
+  </div>
+</footer>
