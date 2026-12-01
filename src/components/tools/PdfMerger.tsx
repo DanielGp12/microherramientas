@@ -125,8 +125,8 @@ export default function PdfMerger() {
         setProgress(Math.round(((i + 1) / valid.length) * 100));
         await new Promise((r) => setTimeout(r, 0));
       }
-      merged.setProducer('MicroHerramientas');
-      merged.setCreator('MicroHerramientas — Unir PDF');
+      merged.setProducer('QuickKit');
+      merged.setCreator('QuickKit — Unir PDF');
       const bytes = await merged.save({ useObjectStreams: true });
       setResult({ blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), pages: merged.getPageCount() });
     } catch (err) {

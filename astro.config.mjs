@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Cambia esta URL por tu dominio final o define PUBLIC_SITE_URL en Cloudflare Pages.
-const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://microherramientas.pages.dev';
+const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://quickkit.pages.dev';
 
 export default defineConfig({
   site: SITE_URL,

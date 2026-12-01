@@ -1,14 +1,14 @@
-# MicroHerramientas — Hub de Micro-Herramientas 100% en el navegador
+# QuickKit — Hub de Micro-Herramientas 100% en el navegador
 
-> **Demo en vivo:** [https://microherramientas.pages.dev/](https://microherramientas.pages.dev/)
+> **Demo en vivo:** [https://quickkit.pages.dev/](https://quickkit.pages.dev/)
 
-**MicroHerramientas** es una aplicación web estática de utilidades rápidas para imágenes, documentos PDF y códigos QR que funciona **íntegramente en el navegador del usuario** (*client-side*). Ningún archivo se sube a servidores externos: todo se procesa localmente en la memoria del dispositivo, priorizando la **privacidad**, la **velocidad de carga** y el **SEO técnico**.
+**QuickKit** es una aplicación web estática de utilidades rápidas para imágenes, documentos PDF y códigos QR que funciona **íntegramente en el navegador del usuario** (*client-side*). Ningún archivo se sube a servidores externos: todo se procesa localmente en la memoria del dispositivo, priorizando la **privacidad**, la **velocidad de carga** y el **SEO técnico**.
 
 ---
 
 ## ¿De qué trata el proyecto?
 
-La mayoría de webs de conversión y compresión obligan a subir fotos o documentos personales a servidores de terceros, esperar colas y lidiar con límites diarios o marcas de agua. **MicroHerramientas** resuelve ese problema ejecutando todo el procesamiento directamente en el navegador mediante JavaScript y Web Workers:
+La mayoría de webs de conversión y compresión obligan a subir fotos o documentos personales a servidores de terceros, esperar colas y lidiar con límites diarios o marcas de agua. **QuickKit** resuelve ese problema ejecutando todo el procesamiento directamente en el navegador mediante JavaScript y Web Workers:
 
 - **100% privado:** tus imágenes y PDF nunca salen de tu ordenador o móvil (incluso funciona sin conexión una vez cargada la página).
 - **Ultrarrápido y ligero:** construido con arquitectura de islas en **Astro** (HTML estático puro por defecto + **React** solo en los controles interactivos).
@@ -104,4 +104,4 @@ npm run preview
 Proyecto desarrollado por **Daniel Gonzales Palma**, estudiante de la **Universidad Nacional Micaela Bastidas de Apurímac (UNAMBA)**.
 
 - **GitHub:** [@DanielGp12](https://github.com/DanielGp12)
-- **Web en producción:** [https://microherramientas.pages.dev/](https://microherramientas.pages.dev/)
+- **Web en producción:** [https://quickkit.pages.dev/](https://quickkit.pages.dev/)

@@ -3,11 +3,11 @@
  * Cambia SITE_URL por tu dominio final (o define la variable de entorno PUBLIC_SITE_URL en Cloudflare Pages).
  */
 export const SITE = {
-  name: 'MicroHerramientas',
+  name: 'QuickKit',
   tagline: 'Herramientas gratis 100% en tu navegador',
   description:
     'Comprime y convierte imágenes, une PDF y genera códigos QR gratis. Todo se procesa en tu navegador: tus archivos nunca salen de tu dispositivo.',
-  url: (import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? 'https://microherramientas.pages.dev',
+  url: (import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? 'https://quickkit.pages.dev',
   locale: 'es_ES',
   lang: 'es',
   contactEmail: 'contacto@tudominio.com',
